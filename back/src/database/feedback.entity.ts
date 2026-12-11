@@ -12,6 +12,9 @@ export class Feedback {
   @Column({ type: 'text' })
   description: string;
 
+  @Column({ type: 'uuid', nullable: true })
+  analyticsSessionId: string | null;
+
   @CreateDateColumn()
   createdAt: Date;
 

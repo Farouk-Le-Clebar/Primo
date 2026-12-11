@@ -17,6 +17,7 @@ export default function ProjectRailItem({ project, unread }: ProjectRailItemProp
   return (
     <NavLink
       to={ROUTES.project(project.id)}
+      data-track="projects.open"
       title={project.name}
       className={({ isActive }) =>
         `group relative flex items-center gap-2.5 rounded-[10px] p-2 transition-colors duration-150 ${isActive ? "bg-[#1c1c1e]/9 dark:bg-white/10" : "hover:bg-[#1c1c1e]/5 dark:hover:bg-white/6"}`

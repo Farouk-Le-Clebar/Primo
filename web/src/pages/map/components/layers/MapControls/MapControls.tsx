@@ -79,6 +79,7 @@ export default function MapControls({
             <div className="flex flex-col rounded-xl shadow-md glass border border-black/5 dark:border-white/10 overflow-hidden text-gray-600 dark:text-gray-300">
                 <button
                     type="button"
+                    data-track="map.zoom_in"
                     onClick={onZoomIn}
                     className="h-10 w-10 text-xl font-medium flex items-center justify-center hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 >
@@ -87,6 +88,7 @@ export default function MapControls({
                 <div className="w-full h-px bg-black/5 dark:bg-white/10" />
                 <button
                     type="button"
+                    data-track="map.zoom_out"
                     onClick={onZoomOut}
                     className="h-10 w-10 text-xl font-medium flex items-center justify-center hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 >
@@ -106,6 +108,7 @@ export default function MapControls({
                 <div className="flex flex-col rounded-xl shadow-md glass border border-black/5 dark:border-white/10 overflow-hidden text-gray-600 dark:text-gray-300">
                     <button
                         type="button"
+                        data-track="map.menu.style"
                         onClick={() => toggleMenu("preference")}
                         className={`h-10 w-10 flex items-center justify-center transition-colors cursor-pointer ${isPreferenceOpen ? "glass-selected text-emerald-600 dark:text-emerald-400" : "hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
                             }`}
@@ -117,6 +120,7 @@ export default function MapControls({
 
                     <button
                         type="button"
+                        data-track="map.locate"
                         onClick={onLocateUser}
                         className="h-10 w-10 flex items-center justify-center hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                     >
@@ -135,6 +139,7 @@ export default function MapControls({
                 <div className="rounded-xl shadow-md glass border border-black/5 dark:border-white/10 overflow-hidden text-gray-600 dark:text-gray-300">
                     <button
                         type="button"
+                        data-track="map.menu.ai"
                         onClick={() => toggleMenu("ai")}
                         className={`h-10 w-10 flex items-center justify-center transition-colors cursor-pointer ${isAiOpen ? "glass-selected text-emerald-600 dark:text-emerald-400" : "hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"}`}
                     >
@@ -170,6 +175,7 @@ export default function MapControls({
                 <div className="rounded-xl shadow-md glass border border-black/5 dark:border-white/10 overflow-hidden text-gray-600 dark:text-gray-300">
                     <button
                         type="button"
+                        data-track="map.menu.poi"
                         onClick={() => toggleMenu("poi")}
                         className={`h-10 w-10 flex items-center justify-center transition-colors cursor-pointer ${isPoiOpen ? "glass-selected text-emerald-600 dark:text-emerald-400" : "hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"}`}
                     >

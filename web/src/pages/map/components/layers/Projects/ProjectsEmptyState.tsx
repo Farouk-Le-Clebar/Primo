@@ -39,7 +39,7 @@ export default function ProjectsEmptyState() {
           </div>
         ))}
       </div>
-      <button onClick={() => setCreating(true)} className="animate-rise-in group mt-6 flex w-fit items-center gap-1.5 rounded-lg bg-[#1c1c1e] px-4 py-2.5 text-[13px] font-semibold text-white transition-transform [animation-delay:420ms] hover:scale-[1.02] active:scale-95 dark:bg-white dark:text-[#1c1c1e]">
+      <button data-track="projects.create" onClick={() => setCreating(true)} className="animate-rise-in group mt-6 flex w-fit items-center gap-1.5 rounded-lg bg-[#1c1c1e] px-4 py-2.5 text-[13px] font-semibold text-white transition-transform [animation-delay:420ms] hover:scale-[1.02] active:scale-95 dark:bg-white dark:text-[#1c1c1e]">
         <FolderPlus className="h-4 w-4 transition-transform group-hover:scale-110" />
         {hasProjects ? "Nouveau projet" : "Créer un projet"}
       </button>

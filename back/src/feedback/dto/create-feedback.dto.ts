@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, MinLength } from 'class-validator';
+import { IsString, IsNotEmpty, MinLength, IsOptional, IsUUID } from 'class-validator';
 
 export class CreateFeedbackDto {
   @IsString()
@@ -10,4 +10,8 @@ export class CreateFeedbackDto {
   @IsNotEmpty()
   @MinLength(10)
   description: string;
+
+  @IsOptional()
+  @IsUUID()
+  analyticsSessionId?: string;
 }
