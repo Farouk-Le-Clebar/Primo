@@ -6,6 +6,8 @@ import AdminRoute from "./components/adminRoute/AdminRoute";
 import LegacyMapRedirect from "./components/legacyRedirect/LegacyMapRedirect";
 import { LEGACY_MAP_PREFIX, ROUTES } from "./constants/routes";
 import CustomToaster from "./components/toaster/CustomToaster";
+import AnalyticsConsentBanner from "./components/analyticsConsent/AnalyticsConsentBanner";
+import { useAnalyticsTracking } from "./analytics/useAnalyticsTracking";
 
 import { lazyPage, lazyPanel } from "./components/lazyPage/lazyPage";
 import Map from "./pages/map/Map";
@@ -18,6 +20,7 @@ const ProfilePanel = lazyPanel(() => import("./pages/settings/editProfile/Profil
 const AdminPanel = lazyPanel(() => import("./pages/admin/AdminPanel"));
 const UserProfile = lazyPage(() => import("./pages/admin/components/UsersList/UserProfile/UserProfile"));
 const AdminOverview = lazyPage(() => import("./pages/admin/components/AdminOverview/AdminOverview"));
+const JourneysPanel = lazyPage(() => import("./pages/admin/components/Journeys/JourneysPanel"));
 const UsersList = lazyPage(() => import("./pages/admin/components/UsersList/UsersList"));
 const AdminList = lazyPage(() => import("./pages/admin/components/AdminList/AdminList"));
 const FeedbacksList = lazyPage(() => import("./pages/admin/components/Feedback/FeedbacksList"));
@@ -40,9 +43,12 @@ const ProjectsEmptyState = lazyPage(() => import("./pages/map/components/layers/
 const ProjectWorkspace = lazyPage(() => import("./pages/map/components/layers/Projects/ProjectWorkspace"));
 
 export default function App() {
+  useAnalyticsTracking();
+
   return (
     <>
       <CustomToaster />
+      <AnalyticsConsentBanner />
 
       <Routes>
         <Route path="/verify" element={EmailVerify} />
@@ -79,6 +85,7 @@ export default function App() {
               <Route element={AdminPanel}>
                 <Route index element={<Navigate to="overview" replace />} />
                 <Route path="overview" element={AdminOverview} />
+                <Route path="journeys" element={JourneysPanel} />
                 <Route path="users" element={UsersList} />
                 <Route path="users/:id" element={UserProfile} />
                 <Route path="admins" element={AdminList} />
