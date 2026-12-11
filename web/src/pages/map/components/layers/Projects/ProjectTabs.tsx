@@ -23,7 +23,7 @@ export default function ProjectTabs({ projectId }: { projectId: string }) {
         {TABS.map(({ path, label, kind }) => {
           const unread = kind ? unreadByKind[kind] ?? 0 : 0;
           return (
-            <NavLink key={path} to={path} data-tour={`project-tab-${path}`} className="group relative flex flex-col gap-2.5">
+            <NavLink key={path} to={path} data-tour={`project-tab-${path}`} data-track={`project.tab.${path}`} className="group relative flex flex-col gap-2.5">
               {({ isActive }) => (
                 <>
                   <span className={`flex items-center gap-1.5 text-sm transition-colors ${isActive ? "font-semibold text-[#1c1c1e] dark:text-[#fafafa]" : "font-medium text-[#82828c] group-hover:text-[#1c1c1e] dark:group-hover:text-white"}`}>
