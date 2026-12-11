@@ -32,7 +32,7 @@ export default function ParcelNavigation({ activeTab, setActiveTab, onOpenSearch
         if (cat.type === "single") {
           const Icon = cat.icon;
           return (
-            <button key={cat.id} onClick={() => { setActiveTab(cat.id); setOpenDropdown(null); }} 
+            <button key={cat.id} data-track={`parcel.tab.${cat.id}`} onClick={() => { setActiveTab(cat.id); setOpenDropdown(null); }} 
               className={`flex items-center gap-2 px-3 py-1 cursor-pointer rounded-md text-[12px] font-semibold transition-all ${
                 activeTab === cat.id ? "bg-white dark:bg-[#171717] dark:text-white text-gray-900 shadow-sm border border-gray-200 dark:border-[#262626]" : "text-gray-500 dark:text-white hover:text-gray-700"
               }`}>
@@ -42,7 +42,7 @@ export default function ParcelNavigation({ activeTab, setActiveTab, onOpenSearch
         }
         return (
           <div key={cat.id} className="relative">
-            <button aria-expanded={openDropdown === cat.id} onClick={() => setOpenDropdown(openDropdown === cat.id ? null : cat.id)} 
+            <button data-track={`parcel.menu.${cat.id}`} aria-expanded={openDropdown === cat.id} onClick={() => setOpenDropdown(openDropdown === cat.id ? null : cat.id)} 
               className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-md text-[12px] font-semibold transition-all ${
                 isCatActive ? "bg-white dark:bg-[#171717] dark:text-white text-gray-900 shadow-sm border border-gray-200 dark:border-[#262626]"  : " text-gray-500 dark:text-white hover:text-gray-700 "
               }`}>
@@ -61,7 +61,7 @@ export default function ParcelNavigation({ activeTab, setActiveTab, onOpenSearch
             {openDropdown === cat.id && cat.items && (
               <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#171717] border border-gray-200 dark:border-[#262626] rounded-xl shadow-xl z-50 py-1 overflow-hidden">
                 {cat.items.map((item) => (
-                  <button key={item.id} onClick={() => { setActiveTab(item.id); setOpenDropdown(null); }} 
+                  <button key={item.id} data-track={`parcel.tab.${item.id}`} onClick={() => { setActiveTab(item.id); setOpenDropdown(null); }} 
                     className={`flex w-full items-center cursor-pointer gap-2 px-4 py-2.5 text-[12px] text-left ${
                       activeTab === item.id ? "bg-blue-50 text-blue-700 font-bold dark:bg-[#262626]" : "text-gray-600 dark:text-white hover:bg-gray-50 dark:hover:bg-[#262626]"
                     }`}>
@@ -76,7 +76,7 @@ export default function ParcelNavigation({ activeTab, setActiveTab, onOpenSearch
       })}
 
       <div className="h-4 w-[1px] bg-gray-300 mx-0.5" />
-      <button data-tour="parcel-search" aria-label="Rechercher dans l’analyse" onClick={onOpenSearch} className="cursor-pointer dark:text-white p-1.5 text-gray-500 hover:text-gray-900 hover:bg-white rounded-md transition-all border border-transparent hover:border-gray-200">
+      <button data-tour="parcel-search" data-track="parcel.search" aria-label="Rechercher dans l’analyse" onClick={onOpenSearch} className="cursor-pointer dark:text-white p-1.5 text-gray-500 hover:text-gray-900 hover:bg-white rounded-md transition-all border border-transparent hover:border-gray-200">
         <Search size={14} />
       </button>
     </nav>
