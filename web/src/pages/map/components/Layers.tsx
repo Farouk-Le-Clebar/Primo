@@ -22,6 +22,7 @@ import { useMapType } from "../../../hooks/useMapType";
 import { useMapFreeze } from "../../../hooks/useMapFreeze";
 import { useParcelSelection } from "../../../hooks/useParcelSelection";
 import { useParcelUrlState } from "../../../hooks/useParcelUrlState";
+import { addStepContext, trackChoice } from "../../../analytics/analyticsTracker";
 
 const ParcelDetailedDashboard = lazy(() => import("./layers/ParcelDetailedDashboard/ParcelDetailedDashboard"));
 
@@ -57,6 +58,8 @@ const Layers = ({ initialPlacement, initialCoordinates }: LayersProps) => {
     const handleOpenDashboard = openDetail;
     const handleCloseDashboard = closeDetail;
     const handleSelect = useCallback((bounds: L.LatLngBounds, feature: Feature | undefined, layer: L.Path) => {
+        if (feature?.id !== undefined) addStepContext({ parcelId: String(feature.id) });
+        trackChoice("map.parcel_click");
         if (feature) syncSelection(feature);
         handleParcelleSelect(bounds, feature, layer);
     }, [handleParcelleSelect, syncSelection]);
