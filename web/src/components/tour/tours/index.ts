@@ -15,6 +15,7 @@ const ADMIN_TOUR: TourDefinition = {
       side: "right",
       align: "start",
     },
+    { target: "#admin-journeys-tour", title: "Parcours", description: "Suivez écran par écran ce que font vos utilisateurs, et où ils s’arrêtent.", side: "right" },
     { target: "#admin-users-tour", title: "Utilisateurs", description: "Consultez chaque compte, son activité et ses connexions.", side: "right" },
     { target: "#admin-admins-tour", title: "Administrateurs", description: "Donnez ou retirez les droits d’administration à partir d’un e-mail.", side: "right" },
     { target: "#admin-feedbacks-tour", title: "Retours & suggestions", description: "Lisez, filtrez et traitez les bugs et idées envoyés depuis l’application.", side: "right" },
