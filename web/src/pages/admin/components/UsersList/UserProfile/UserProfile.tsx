@@ -12,6 +12,7 @@ import UserHabits from "./UserHabits";
 import UserConnectionChart from "./UserConnectionChart";
 import UserPeakHour from "./UserPeakHour";
 import UserConnectionsTable from "./UserConnectionsTable";
+import UserJourneys from "./UserJourneys";
 
 export default function UserProfile() {
   const { id } = useParams<{ id: string }>();
@@ -80,6 +81,7 @@ export default function UserProfile() {
               <UserHabits stats={stats} />
               <UserConnectionChart stats={stats} />
               <UserPeakHour stats={stats} />
+              <UserJourneys userId={user.id} />
               <UserConnectionsTable stats={stats} />
             </div>
           </>
