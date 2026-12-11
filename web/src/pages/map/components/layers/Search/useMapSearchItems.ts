@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { trackFriction } from "../../../../../analytics/analyticsTracker";
 import type { Feature, Point } from "geojson";
 import { getUserSearchHistory } from "../../../../../requests/UserRequests";
 import type { AddressSearchState } from "../../../../../hooks/useAddressSearch";
@@ -59,6 +61,12 @@ export function useMapSearchItems(state: AddressSearchState, isOpen: boolean) {
       : status === "results"
         ? features.map(toAddressItem)
         : [];
+
+  const isEmptyResult = status === "results" && items.length === 0;
+
+  useEffect(() => {
+    if (isEmptyResult) trackFriction("empty_search", query);
+  }, [isEmptyResult, query]);
 
   return { query, status, items, isHistoryLoading: history.isPending };
 }
