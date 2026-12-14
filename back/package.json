@@ -34,6 +34,7 @@
     "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/swagger": "^7.0.0",
+    "@nestjs/throttler": "^6",
     "@nestjs/typeorm": "^11.0.0",
     "@types/geoip-lite": "^1.4.4",
     "@types/multer": "^2.2.0",
