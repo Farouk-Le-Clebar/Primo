@@ -13,6 +13,7 @@ export function useAdminCounts(): Record<AdminSectionPath, string> {
 
   return {
     overview: "Statistiques de la plateforme",
+    journeys: "Écrans, choix et abandons",
     users: plural(users.data?.length, "compte"),
     admins: plural(admins.data?.length, "administrateur"),
     feedbacks: plural(feedbacks.data?.length, "retour"),

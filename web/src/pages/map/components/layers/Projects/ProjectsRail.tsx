@@ -32,6 +32,7 @@ export default function ProjectsRail() {
         </div>
         <button
           data-tour="projects-new"
+          data-track="projects.create"
           onClick={() => setCreating(true)}
           aria-label="Créer un projet"
           className="group flex h-[30px] w-[30px] items-center justify-center rounded-lg bg-[#1c1c1e] text-white transition-transform duration-200 hover:scale-105 active:scale-95 dark:bg-white dark:text-[#1c1c1e]"

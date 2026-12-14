@@ -10,13 +10,15 @@ type NavTabProps = {
   controls?: string;
   stacked?: boolean;
   tourId?: string;
+  trackId?: string;
   onClick: () => void;
 };
 
-export default function NavTab({ icon: Icon, label, active = false, controls, stacked = false, tourId, onClick }: NavTabProps) {
+export default function NavTab({ icon: Icon, label, active = false, controls, stacked = false, tourId, trackId, onClick }: NavTabProps) {
   return (
     <button
       data-tour={tourId}
+      data-track={trackId}
       onClick={onClick}
       aria-pressed={active}
       aria-controls={controls}

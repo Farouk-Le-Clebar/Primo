@@ -43,6 +43,9 @@ import { ProjectNotes } from './database/project-notes.entity';
 import { NotesModule } from './notes/notes.module';
 import { ProjectMilestones } from './database/project-milestones.entity';
 import { MilestonesModule } from './milestones/milestones.module';
+import { AnalyticsModule } from './analytics/analytics.module';
+import { AnalyticsSession } from './database/analytics-session.entity';
+import { AnalyticsStep } from './database/analytics-step.entity';
 
 @Module({
   imports: [
@@ -81,6 +84,8 @@ import { MilestonesModule } from './milestones/milestones.module';
         ProjectNotes,
         ProjectMilestones,
         ProjectAddress,
+        AnalyticsSession,
+        AnalyticsStep,
       ],
       synchronize: true,
     }),
@@ -158,6 +163,7 @@ import { MilestonesModule } from './milestones/milestones.module';
     NotesModule,
     MilestonesModule,
     ProximiteModule,
+    AnalyticsModule,
   ],
 })
 export class AppModule implements NestModule {

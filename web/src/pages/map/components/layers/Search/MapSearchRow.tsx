@@ -38,6 +38,7 @@ export default function MapSearchRow({ item, query, isActive, onHover, onSelect 
       aria-selected={isActive}
       onMouseEnter={onHover}
       onClick={onSelect}
+      data-track="search.select_result"
       className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-gray-900 transition-colors duration-100 cursor-pointer dark:text-white ${isActive ? "glass-selected" : ""}`}
     >
       <span

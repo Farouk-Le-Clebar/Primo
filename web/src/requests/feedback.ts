@@ -1,4 +1,6 @@
 import axios from "axios";
+import { hasConsent } from "../analytics/analyticsConsent";
+import { currentSessionId } from "../analytics/analyticsSession";
 const apiUrl = window?._env_?.API_URL;
 
 export interface FeedbackPayload {
@@ -9,7 +11,8 @@ export interface FeedbackPayload {
 export const sendFeedback = async (data: FeedbackPayload) => {
   const token = localStorage.getItem("token");
   
-  const response = await axios.post(`${apiUrl}/feedback`, data, {
+  const analyticsSessionId = hasConsent() ? currentSessionId() : null;
+  const response = await axios.post(`${apiUrl}/feedback`, { ...data, ...(analyticsSessionId ? { analyticsSessionId } : {}) }, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

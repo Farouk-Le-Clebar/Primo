@@ -17,17 +17,18 @@ export default function NavbarLinks({ panels, isSearchOpen, onOpenSearch, stacke
   return (
     <LayoutGroup id={stacked ? "navbar-bottom" : "navbar"}>
       <div className={`flex items-start ${stacked ? "w-full" : "gap-1"}`}>
-        <NavTab icon={MapIcon} label="Carte" stacked={stacked} active={!panels.isAnyPanelOpen && !isSearchOpen} onClick={panels.showMap} />
+        <NavTab icon={MapIcon} label="Carte" trackId="nav.map" stacked={stacked} active={!panels.isAnyPanelOpen && !isSearchOpen} onClick={panels.showMap} />
         <NavTab
           icon={FolderIcon}
           label="Projets"
           tourId="nav-projects"
+          trackId="nav.projects"
           stacked={stacked}
           active={panels.isProjectsOpen}
           controls={PROJECTS_PANEL_ID}
           onClick={panels.toggleProjects}
         />
-        <NavTab icon={MagnifyingGlassIcon} label="Rechercher" stacked={stacked} active={isSearchOpen} onClick={onOpenSearch} />
+        <NavTab icon={MagnifyingGlassIcon} label="Rechercher" trackId="nav.search" stacked={stacked} active={isSearchOpen} onClick={onOpenSearch} />
         {isAdmin && (
           <NavTab
             icon={ShieldCheckIcon}
@@ -35,6 +36,7 @@ export default function NavbarLinks({ panels, isSearchOpen, onOpenSearch, stacke
             stacked={stacked}
             active={panels.isAdminOpen}
             controls={ADMIN_PANEL_ID}
+            trackId="nav.admin"
             onClick={panels.toggleAdmin}
           />
         )}

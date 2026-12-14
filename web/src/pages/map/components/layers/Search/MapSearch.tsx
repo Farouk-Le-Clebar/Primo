@@ -76,6 +76,7 @@ export default function MapSearch({ isOpen, onOpenChange, onAdressSelect }: MapS
         ) : (
           <button
             onClick={() => onOpenChange(true)}
+            data-track="search.open"
             className="min-w-0 flex-1 py-0.5 text-left text-sm text-gray-500 transition-colors duration-150 hover:text-gray-900 cursor-text dark:text-gray-400 dark:hover:text-white"
           >
             Rechercher une adresse
@@ -84,6 +85,7 @@ export default function MapSearch({ isOpen, onOpenChange, onAdressSelect }: MapS
         {isOpen ? (
           <button
             onClick={handleClose}
+            data-track="search.close"
             aria-label="Fermer la recherche"
             className="-mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-gray-900 transition-colors duration-150 hover:bg-black/[0.05] cursor-pointer dark:text-white dark:hover:bg-white/[0.08]"
           >

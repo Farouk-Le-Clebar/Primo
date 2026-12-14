@@ -1,6 +1,8 @@
 import { MessageSquareDashed } from "lucide-react";
 import EmptyState from "../../../../ui/EmptyState";
-import { Trash2 } from "lucide-react";
+import { Route, Trash2 } from "lucide-react";
+import { useState } from "react";
+import FeedbackJourneyModal from "./FeedbackJourneyModal";
 import {
     Table,
     TableHead,
@@ -18,6 +20,8 @@ type FeedbacksTableProps = {
 };
 
 const FeedbacksTable = ({ feedbacks, isWorking, isDeletePending, onDelete }: FeedbacksTableProps) => {
+    const [journey, setJourney] = useState<{ sessionId: string; title: string } | null>(null);
+
     return (
         <div className="overflow-x-auto">
             <Table>
@@ -57,6 +61,15 @@ const FeedbacksTable = ({ feedbacks, isWorking, isDeletePending, onDelete }: Fee
                             </TableCell>
                             
                             <TableCell className="text-right">
+                                {feedback.analyticsSessionId && (
+                                    <button
+                                        onClick={() => setJourney({ sessionId: feedback.analyticsSessionId, title: feedback.title })}
+                                        className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 rounded-lg transition-colors cursor-pointer"
+                                        title="Voir le parcours avant ce retour"
+                                    >
+                                        <Route className="w-4 h-4" />
+                                    </button>
+                                )}
                                 <button
                                     onClick={() => {
                                         if(window.confirm("Êtes-vous sûr de vouloir supprimer ce retour ?")) {
@@ -74,6 +87,8 @@ const FeedbacksTable = ({ feedbacks, isWorking, isDeletePending, onDelete }: Fee
                     ))}
                 </TableBody>
             </Table>
+
+            {journey && <FeedbackJourneyModal sessionId={journey.sessionId} title={journey.title} onClose={() => setJourney(null)} />}
 
             {feedbacks.length === 0 && !isWorking && (
                 <EmptyState icon={MessageSquareDashed} title="Aucun retour pour l’instant" description="Les suggestions et signalements envoyés depuis l’app s’afficheront ici." size="sm" framed={false} />

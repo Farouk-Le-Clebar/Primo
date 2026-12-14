@@ -1,0 +1,14 @@
+export const ANALYTICS_ENDPOINT = `${window?._env_?.API_URL}/analytics/batch`;
+export const FLUSH_INTERVAL_MS = 10_000;
+export const MAX_BATCH_SIZE = 50;
+export const MAX_OFFERED = 60;
+export const NEXT_STEP_DELAY_MS = 400;
+export const OFFER_SCAN_DELAY_MS = 800;
+export const SESSION_IDLE_MS = 30 * 60 * 1000;
+export const TRACK_KEY_PATTERN = /^[a-z0-9_.:-]{1,64}$/;
+export const TRACK_ATTRIBUTE = "data-track";
+export const MAX_FRICTIONS_PER_STEP = 20;
+export const MAX_FRICTION_DETAIL = 200;
+export const RAGE_CLICK_COUNT = 3;
+export const RAGE_CLICK_WINDOW_MS = 700;
+export const RAGE_CLICK_RADIUS_PX = 24;

@@ -32,6 +32,7 @@ export class FeedbackService {
         id: true,
         title: true,
         description: true,
+        analyticsSessionId: true,
         createdAt: true,
         user: {
           firstName: true,
